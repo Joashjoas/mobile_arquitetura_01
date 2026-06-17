@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../../core/errors/failure.dart';
 import '../../core/session/session_manager.dart';
+import '../../domain/entities/user_session.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_state.dart';
 
@@ -33,6 +34,15 @@ class AuthViewModel {
   Future<bool> login(String username, String password) async {
     _state.value = const AuthState(isLoading: true);
 
+    // Conta de demonstração local (offline), útil para avaliação rápida sem
+    // depender da rede. As demais credenciais continuam autenticando de
+    // verdade via POST /auth/login do DummyJSON.
+    if (username.trim().toLowerCase() == 'joao' && password == '123') {
+      _sessionManager.start(_demoSession);
+      _state.value = const AuthState(isLoading: false);
+      return true;
+    }
+
     try {
       final session = await _repository.login(
         username: username.trim(),
@@ -52,6 +62,16 @@ class AuthViewModel {
       return false;
     }
   }
+
+  /// Sessão da conta de demonstração local (`joao` / `123`).
+  static const UserSession _demoSession = UserSession(
+    id: 0,
+    username: 'joao',
+    firstName: 'João',
+    lastName: '',
+    image: '',
+    accessToken: 'demo-local-token',
+  );
 
   /// Limpa a mensagem de erro atual (ao editar os campos, por exemplo).
   void clearError() {

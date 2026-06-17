@@ -165,8 +165,8 @@ class _LoginPageState extends State<LoginPage> {
                               if (v.isEmpty) {
                                 return 'Informe a senha';
                               }
-                              if (v.length < 4) {
-                                return 'A senha deve ter ao menos 4 caracteres';
+                              if (v.length < 3) {
+                                return 'A senha deve ter ao menos 3 caracteres';
                               }
                               return null;
                             },
@@ -215,7 +215,8 @@ class _LoginPageState extends State<LoginPage> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Text(
-                              'Credenciais de teste:\nusuário: emilys\nsenha: emilyspass',
+                              'Acesso rápido (demo): joao / 123\n'
+                              'Via DummyJSON: emilys / emilyspass',
                               textAlign: TextAlign.center,
                               style: TextStyle(fontSize: 13, color: Colors.black54),
                             ),

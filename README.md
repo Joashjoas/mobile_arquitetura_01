@@ -10,12 +10,25 @@ Aplicativo Flutter com **login autenticado** e **catálogo de produtos**, demons
 4. **Detalhes do produto** — abre a tela de detalhes com nome, preço, descrição e imagem.
 5. **Favoritos** — marca/desmarca produtos como favoritos, com atualização automática da interface.
 
-### Credenciais de teste (DummyJSON)
+### Credenciais de acesso
+
+**Acesso rápido (conta demo local, offline):**
+
+```
+usuário: joao
+senha:   123
+```
+
+**Autenticação real via DummyJSON (`POST /auth/login`):**
 
 ```
 usuário: emilys
 senha:   emilyspass
 ```
+
+> A conta `joao/123` é apenas uma conveniência para avaliação rápida sem depender
+> da rede. Qualquer outra credencial é autenticada de verdade pela API DummyJSON,
+> preservando o requisito de uso do `POST /auth/login`.
 
 ## Arquitetura
 
